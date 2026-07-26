@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>João — Psicologia, com evidências</title>
+<meta name="description" content="Acadêmico de Psicologia. Conteúdo sobre psicologia baseada em evidências, formação clínica e o processo de virar psicólogo.">
+
+<!-- Open Graph / Social Media -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.ojoaopsi.com.br/">
+<meta property="og:title" content="João — Psicologia, com evidências">
+<meta property="og:description" content="Conteúdo sobre psicologia baseada em evidências, formação clínica e o processo de virar psicólogo.">
+<meta property="og:image" content="https://www.ojoaopsi.com.br/capa-og.jpg">
+
+<!-- Twitter Cards -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="João — Psicologia, com evidências">
+<meta name="twitter:description" content="Conteúdo sobre psicologia baseada em evidências, formação clínica e o processo de virar psicólogo.">
+<meta name="twitter:image" content="https://www.ojoaopsi.com.br/capa-og.jpg">
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --paper: #EEF0EB;
+    --card: #FBFBF8;
+    --ink: #1A2A2E;
+    --ink-soft: #4A5A57;
+    --moss: #46614B;
+    --moss-dark: #324636;
+    --mustard: #C98A2B;
+    --line: #CDD3C4;
+    --radius: 2px;
+    --max: 920px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    color:var(--ink);
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--moss);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;
+    height:1px;
+    background:var(--moss);
+    display:inline-block;
+  }
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(238,240,235,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px;
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:19px;
+  }
+  .logo span{color:var(--moss);}
+  .navlinks{
+    display:flex; gap:26px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+  }
+  .navlinks a{text-decoration:none; color:var(--ink-soft); transition:color .2s;}
+  .navlinks a:hover{color:var(--moss-dark);}
+  .navlinks a:focus-visible, a:focus-visible, button:focus-visible{
+    outline:2px solid var(--moss); outline-offset:3px;
+  }
+  @media (max-width:640px){ .navlinks{display:none;} }
+
+  /* HERO */
+  header.hero{
+    padding:96px 0 80px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .hero-grid{display:grid; grid-template-columns: 1.3fr 0.7fr; gap:48px; align-items:end;}
+  @media (max-width:760px){ .hero-grid{grid-template-columns:1fr;} }
+  
+  .quote-box{
+    border-left:2px solid var(--mustard);
+    padding-left:16px;
+    margin-bottom:24px;
+  }
+  .quote-box p{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:16px;
+    color:var(--ink-soft);
+    margin:0;
+  }
+  .quote-box span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--moss);
+    display:block;
+    margin-top:6px;
+  }
+
+  h1.headline{
+    font-size:clamp(34px, 5.2vw, 56px);
+    line-height:1.08;
+  }
+  h1.headline em{
+    font-style:normal;
+    color:var(--moss-dark);
+    position:relative;
+    white-space:nowrap;
+  }
+  h1.headline em svg{position:absolute; left:0; bottom:-6px; width:100%; height:10px;}
+  .lede{
+    max-width:46ch;
+    color:var(--ink-soft);
+    font-size:17px;
+    margin-top:20px;
+  }
+  .hero-note{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    border-left:2px solid var(--mustard);
+    padding-left:14px;
+    line-height:1.55;
+  }
+  .cta-row{display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    text-decoration:none;
+    padding:12px 20px;
+    border-radius:var(--radius);
+    display:inline-block;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn-primary{background:var(--moss-dark); color:var(--paper);}
+  .btn-primary:hover{background:var(--moss); transform:translateY(-1px);}
+  .btn-ghost{border:1px solid var(--ink); color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink); color:var(--paper);}
+
+  /* SECTION generic */
+  section{padding:72px 0; border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .section-head{display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:40px; flex-wrap:wrap;}
+  .section-head h2{font-size:clamp(24px,3vw,32px);}
+
+  /* APRESENTAÇÃO CARD */
+  .bio-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-top:3px solid var(--moss);
+    padding:32px 28px;
+    margin-bottom:32px;
+  }
+  .bio-card h3{
+    font-size:22px;
+    margin-bottom:12px;
+  }
+  .bio-card p{
+    margin:0;
+    color:var(--ink-soft);
+    font-size:16px;
+    line-height:1.7;
+  }
+
+  /* SOBRE - timeline tabs */
+  .timeline{display:grid; grid-template-columns:repeat(4,1fr); gap:0; border:1px solid var(--line); background:var(--card);}
+  @media (max-width:760px){ .timeline{grid-template-columns:1fr;} }
+  .tl-item{
+    padding:22px 20px;
+    border-right:1px solid var(--line);
+    position:relative;
+  }
+  .tl-item:last-child{border-right:none;}
+  @media (max-width:760px){ .tl-item{border-right:none; border-bottom:1px solid var(--line);} .tl-item:last-child{border-bottom:none;} }
+  .tl-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--mustard);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    margin-bottom:10px;
+    display:block;
+  }
+  .tl-item h3{font-size:17px; margin-bottom:8px; font-weight:600;}
+  .tl-item p{margin:0; font-size:14.5px; color:var(--ink-soft);}
+
+  .disclaimer{
+    margin-top:24px;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    font-family:'IBM Plex Mono', monospace;
+    background:var(--card);
+    border:1px dashed var(--line);
+    padding:14px 18px;
+  }
+
+  /* FOCO - duas vozes */
+  .voices{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line);}
+  @media (max-width:760px){ .voices{grid-template-columns:1fr;} }
+  .voice{background:var(--card); padding:32px 28px;}
+  .voice h3{font-size:20px; margin-bottom:6px;}
+  .voice .role{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--ink-soft);
+    margin-bottom:18px;
+    display:block;
+  }
+  .voice p{color:var(--ink-soft); font-size:15px; margin:0 0 10px;}
+  .voice.a{border-top:3px solid var(--mustard);}
+  .voice.b{border-top:3px solid var(--moss);}
+
+  /* citation marker signature element */
+  sup.cite{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--moss-dark);
+    cursor:help;
+    font-size:11px;
+    border-bottom:1px dotted var(--moss);
+  }
+  .refs{
+    margin-top:36px;
+    padding-top:20px;
+    border-top:1px solid var(--line);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+  .refs div{margin-bottom:6px;}
+  .refs b{color:var(--ink);}
+
+  /* TEXTOS / DESTAQUES */
+  .articles-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:16px;
+  }
+  @media (max-width:760px){ .articles-grid{grid-template-columns:1fr;} }
+  .article-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    padding:26px 22px;
+    text-decoration:none;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    transition:border-color .2s, transform .15s;
+  }
+  .article-card:hover{border-color:var(--moss); transform:translateY(-2px);}
+  .article-card .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; text-transform:uppercase; letter-spacing:0.08em;
+    color:var(--mustard); margin-bottom:12px; display:block;
+  }
+  .article-card h3{font-size:18px; margin-bottom:10px; line-height:1.3;}
+  .article-card p{font-size:14px; color:var(--ink-soft); margin:0 0 20px; flex-grow:1;}
+  .article-card .arrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--moss-dark);
+    font-weight:500;
+  }
+
+  /* REDES */
+  .socials{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
+  @media (max-width:760px){ .socials{grid-template-columns:1fr;} }
+  .social-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    padding:26px 22px;
+    text-decoration:none;
+    display:block;
+    transition:border-color .2s, transform .15s;
+  }
+  .social-card:hover{border-color:var(--moss); transform:translateY(-2px);}
+  .social-card .plat{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; text-transform:uppercase; letter-spacing:0.1em;
+    color:var(--mustard); display:block; margin-bottom:10px;
+  }
+  .social-card h3{font-size:18px; margin-bottom:6px;}
+  .social-card p{margin:0; font-size:14px; color:var(--ink-soft);}
+
+  /* CONTATO / footer */
+  footer{padding:56px 0 40px;}
+  .foot-grid{display:flex; justify-content:space-between; align-items:flex-start; gap:24px; flex-wrap:wrap;}
+  .foot-grid a{text-decoration:none; border-bottom:1px solid var(--ink); font-family:'IBM Plex Mono', monospace; font-size:14px;}
+  .foot-small{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft); margin-top:40px;}
+
+  ::selection{background:var(--mustard); color:var(--paper);}
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important; scroll-behavior:auto !important;} }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">joão<span>.</span></div>
+    <div class="navlinks">
+      <a href="#sobre">formação</a>
+      <a href="#foco">conteúdo</a>
+      <a href="#textos">destaques</a>
+      <a href="#redes">redes</a>
+      <a href="#contato">contato</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">estudante de psicologia · conteúdo baseado em evidências</div>
+      
+      <div class="quote-box">
+        <p>“Os homens constroem a sociedade e a sociedade constrói os homens.”</p>
+        <span>— B. F. Skinner</span>
+      </div>
+
+      <h1 class="headline">Psicologia que se sustenta <em>quando alguém pergunta “de onde você tirou isso?”<svg viewBox="0 0 300 10" preserveAspectRatio="none"><path d="M0,7 Q75,2 150,7 T300,7" stroke="#C98A2B" stroke-width="2" fill="none"/></svg></em></h1>
+      <p class="lede">Ainda estudante, ainda em formação — mas já tentando fazer conteúdo de psicologia com raiz em ciência, não em achismo de feed.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#foco">ver o que produzo</a>
+        <a class="btn btn-ghost" href="#contato">falar comigo</a>
+      </div>
+    </div>
+    <div class="hero-note">
+      Nota: sou estudante de Psicologia, em estágio supervisionado. Não realizo atendimento clínico autônomo — o conteúdo aqui é educativo, não substitui terapia.
+    </div>
+  </div>
+</header>
+
+<section id="sobre">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">quem escreve isso</div>
+        <h2>Apresentação & Formação</h2>
+      </div>
+    </div>
+
+    <!-- NOVO CARD DE APRESENTAÇÃO -->
+    <div class="bio-card">
+      <h3>Apresentação</h3>
+      <p>Acadêmico de Psicologia, afiliado à Associação Brasileira de Psicologia Baseada em Evidências (ABPBE). Possui formação em Terapia Cognitivo-Comportamental (TCC) e é membro em formação pelo Instituto Nacional de Psicologia Baseada em Evidências (InPBE). Desenvolve estágio básico de intervenção em saúde mental na UBS/AMA, com atuação em escuta qualificada e apoio a usuários em situação de vulnerabilidade. Participa de projeto voluntário de escuta ativa junto à população em situação de rua e integra a Liga Acadêmica de Psicologia Comportamental e Neurociências (LAPCN) da Universidade São Judas.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="tl-tag">graduação</span>
+        <h3>USJT</h3>
+        <p>Cursando Psicologia na Universidade São Judas Tadeu, em São Paulo.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-tag">estágio</span>
+        <h3>Estágio clínico supervisionado</h3>
+        <p>Estágio supervisionado sob orientação do Prof. Dr. José Maria Montiel — relatórios, casos e prática clínica orientada.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-tag">pesquisa</span>
+        <h3>TCC em andamento</h3>
+        <p>Revisão integrativa sobre abordagens baseadas em evidência para TEPT.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-tag">colaboração</span>
+        <h3>ABPBE</h3>
+        <p>Produção de conteúdo institucional para a Associação Brasileira de Psicologia Baseada em Evidências.</p>
+      </div>
+    </div>
+    <div class="disclaimer">→ tudo isso ainda em construção. este site cresce junto com a formação.</div>
+  </div>
+</section>
+
+<section id="foco">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">duas vozes, um estudante</div>
+        <h2>Onde produzo conteúdo</h2>
+      </div>
+    </div>
+    <div class="voices">
+      <div class="voice a">
+        <span class="role">pessoal · instagram</span>
+        <h3>Psicologia sem crase de novela</h3>
+        <p>Conteúdo mais leve e irreverente — meme, referência de internet, o cotidiano de quem estuda isso — mas sempre com um pé na literatura<sup class="cite" title="Beck, Hayes, Bowlby — bases da TCC, ACT e apego">[1]</sup>.</p>
+        <p>É o lugar onde erro a mão de propósito pra explicar melhor.</p>
+      </div>
+      <div class="voice b">
+        <span class="role">institucional · ABPBE</span>
+        <h3>Psicologia Baseada em Evidências</h3>
+        <p>Conteúdo mais formal, pensado pra quem já é da área — estudante, psicólogo, pesquisador — sobre prática clínica, ciência e formação<sup class="cite" title="Ericsson, Rousmaniere — ciência da prática deliberada em psicoterapia">[2]</sup>.</p>
+        <p>Aqui o tom muda, mas a base é a mesma.</p>
+      </div>
+    </div>
+    <div class="refs">
+      <div><b>[1]</b> Beck, A. T.; Hayes, S. C.; Bowlby, J. — fundamentos de TCC, ACT e teoria do apego.</div>
+      <div><b>[2]</b> Ericsson, K. A.; Rousmaniere, T. — prática deliberada e desenvolvimento de competência clínica.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SEÇÃO DE DESTAQUES E TEXTOS -->
+<section id="textos">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">leitura recomendada</div>
+        <h2>Publicações & Destaques</h2>
+      </div>
+    </div>
+    <div class="articles-grid">
+      
+      <!-- Card 1 -->
+      <a class="article-card" href="https://instagram.com/ojoao.psi" target="_blank" rel="noopener">
+        <div>
+          <span class="tag">carrossel · instagram</span>
+          <h3>O que é PBE e por que isso importa na clínica?</h3>
+          <p>Uma introdução prática sobre os três pilares da Psicologia Baseada em Evidências sem jargão acadêmico excessivo.</p>
+        </div>
+        <span class="arrow">ler no instagram →</span>
+      </a>
+
+      <!-- Card 2 -->
+      <a class="article-card" href="https://instagram.com/ojoao.psi" target="_blank" rel="noopener">
+        <div>
+          <span class="tag">ensaio · formação</span>
+          <h3>Prática Deliberada no estágio clínico</h3>
+          <p>Como transformar a supervisão e o estudo individual em competência clínica real ao longo da graduação.</p>
+        </div>
+        <span class="arrow">ler publicação →</span>
+      </a>
+
+      <!-- Card 3 -->
+      <a class="article-card" href="https://abpbe.org/category/revista-indicio/" target="_blank" rel="noopener">
+        <div>
+          <span class="tag">artigo · abpbe</span>
+          <h3>Arquivo de Revista Indício - ABPBE</h3>
+          <p>Artigos científicos e ensaios sobre psicologia e ciência produzidos e traduzidos para a comunidade.</p>
+        </div>
+        <span class="arrow">ver na abpbe →</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section id="redes">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">continue por aqui</div>
+        <h2>Redes & Publicações</h2>
+      </div>
+    </div>
+    <div class="socials">
+      <a class="social-card" href="https://instagram.com/ojoao.psi" target="_blank" rel="noopener">
+        <span class="plat">Instagram</span>
+        <h3>@ojoao.psi</h3>
+        <p>Conteúdo do dia a dia, mais solto e pessoal.</p>
+      </a>
+      
+      <!-- SUBSTACK CARD -->
+      <a class="social-card" href="https://substack.com" target="_blank" rel="noopener">
+        <span class="plat">Newsletter / Substack</span>
+        <h3>João Vitor | Substack</h3>
+        <p>Onde aprofundo meus raciocínios sobre Psicologia, Neurociência, Filosofia e Comportamento Humano.</p>
+      </a>
+
+      <!-- ABPBE CARD -->
+      <a class="social-card" href="https://abpbe.org/category/revista-indicio/" target="_blank" rel="noopener">
+        <span class="plat">ABPBE</span>
+        <h3>Arquivo de Revista Indício</h3>
+        <p>Conteúdo institucional e divulgação científica produzidos para a associação.</p>
+      </a>
+
+      <a class="social-card" href="mailto:822161607@ulife.com.br">
+        <span class="plat">E-mail</span>
+        <h3>Fale diretamente</h3>
+        <p>Pra parcerias, dúvidas ou só bater um papo.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer id="contato">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2 style="font-size:22px;">Vamos conversar?</h2>
+        <p class="lede" style="margin-top:10px;">Sobre conteúdo, ciência ou o processo de virar psicólogo.</p>
+      </div>
+      <a href="mailto:822161607@ulife.com.br">822161607@ulife.com.br →</a>
+    </div>
+    <div class="foot-small">João — estudante de Psicologia · USJT · conteúdo educativo, não substitui atendimento clínico</div>
+  </div>
+</footer>
+
+</body>
+</html>
